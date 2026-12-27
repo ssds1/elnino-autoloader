@@ -4,16 +4,188 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="theme-color" content="#060709" />
   <title>WebKit Autoloader v[[VERSION_PLACEHOLDER]] by PLK (built [[BUILD_TIME_PLACEHOLDER]])</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div id="console"></div>
-  <div id="hud">
-    <div id="hud-addr" style="display: none;"></div>
-    <div id="hud-fw">FW --</div>
+  <div class="telemetry-hud">
+
+    <!-- 1. TOP TELEMETRY BAR -->
+    <header class="hud-bar">
+      <div class="bar-left">
+        <span class="dot-gold"></span>
+        <span class="bar-title">STANDBY // SYSTEM TELEMETRY</span>
+      </div>
+      <div class="bar-right">
+        <svg class="ico-wave" viewBox="0 0 36 18" fill="none">
+          <path d="M2 9h6l3-6 4 12 4-9 3 3h12" stroke="#ffd700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="ico-signal" viewBox="0 0 22 18" fill="none">
+          <rect x="2" y="11" width="3" height="6" rx="1" fill="#ffd700"/>
+          <rect x="8" y="7" width="3" height="10" rx="1" fill="#ffd700"/>
+          <rect x="14" y="3" width="3" height="14" rx="1" fill="#ffd700"/>
+        </svg>
+        <div class="uptime-group">
+          <div class="seg-bar">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="uptime-txt">UPTIME: 0d: 2Ms</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. BRAND ROW -->
+    <section class="brand-row">
+      <div class="brand-card">
+        <div class="brand-icon-box">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <path d="M32 6L12 26l12 2-6 14 14-10-2 18 18-26-14-2 6-16z" fill="#ffd700" stroke="#fff3b0" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h1>WEBKIT AUTOLOADER · 金</h1>
+          <p>by PLK · v[[VERSION_PLACEHOLDER]] · built [[BUILD_TIME_PLACEHOLDER]]</p>
+        </div>
+      </div>
+
+      <div class="demo-cta">
+        <span class="cta-brackets">❮ ❯</span>
+        <span>AUTO-LAUNCH</span>
+      </div>
+    </section>
+
+    <!-- 3. CREDITS PANEL -->
+    <section class="hud-panel credits-panel">
+      <div class="panel-header">
+        <span class="panel-title">OPERATOR CREDITS // NETWORK</span>
+        <svg class="circuit-deco" viewBox="0 0 160 28" fill="none">
+          <path d="M10 24h35l8-8h30l6 6h45l10-10h15" stroke="rgba(255,215,0,0.35)" stroke-width="1.2"/>
+          <circle cx="45" cy="24" r="2" fill="#ffd700"/>
+          <circle cx="83" cy="16" r="2" fill="#ffd700"/>
+          <circle cx="134" cy="22" r="2" fill="#ffd700"/>
+          <circle cx="149" cy="12" r="2.5" fill="#ffd700"/>
+        </svg>
+      </div>
+
+      <div class="credits-grid">
+        <div class="credit-box">
+          <div class="hazard-corner top"></div>
+          <div class="hex-pattern"></div>
+          <div class="credit-body">
+            <strong>PLK</strong>
+            <span>WebKit Autoloader</span>
+          </div>
+          <div class="hazard-corner bottom"></div>
+        </div>
+        <div class="credit-box">
+          <div class="hazard-corner top"></div>
+          <div class="hex-pattern"></div>
+          <div class="credit-body">
+            <strong>Wobkot</strong>
+            <span>Core &amp; Gadgets</span>
+          </div>
+          <div class="hazard-corner bottom"></div>
+        </div>
+        <div class="credit-box">
+          <div class="hazard-corner top"></div>
+          <div class="hex-pattern"></div>
+          <div class="credit-body">
+            <strong>ufm42</strong>
+            <span>Upstream Research</span>
+          </div>
+          <div class="hazard-corner bottom"></div>
+        </div>
+        <div class="credit-box">
+          <div class="hazard-corner top"></div>
+          <div class="hex-pattern"></div>
+          <div class="credit-body">
+            <strong>Elfldr</strong>
+            <span>Payload Handoff</span>
+          </div>
+          <div class="hazard-corner bottom"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MISSION LOG // CONSOLE TERMINAL -->
+    <section class="hud-panel console-panel">
+      <div class="panel-header">
+        <span class="panel-title">MISSION LOG // CONSOLE TERMINAL</span>
+        <span class="status-pill">
+          <i class="dot-gold"></i>
+          <span>STANDBY</span>
+        </span>
+      </div>
+
+      <div class="console-bezel">
+        <div class="bezel-corner tl"></div>
+        <div class="bezel-corner tr"></div>
+        <div class="bezel-corner bl"></div>
+        <div class="bezel-corner br"></div>
+
+        <div class="terminal-grid">
+          <!-- Left Rail -->
+          <aside class="side-rail left" aria-hidden="true">
+            <div class="rail-seg-bars"><i></i><i></i><i></i><i></i></div>
+            <span class="micro-hex">0x7FF0A...</span>
+            <svg class="micro-graph" viewBox="0 0 40 22" fill="none">
+              <path d="M0 18 Q10 4 20 14 T40 8" stroke="#ffd700" stroke-width="1.5"/>
+              <path d="M0 18 Q10 4 20 14 T40 8 L40 22 L0 22 Z" fill="rgba(255,215,0,0.18)"/>
+            </svg>
+            <div class="rail-frame">
+              <span>ADDRESS</span>
+              <div class="micro-hexgrid"></div>
+            </div>
+            <div class="rail-ticks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="rail-dots">0101<br>1010</div>
+          </aside>
+
+          <!-- Center Log Screen (ID original ديال PLK) -->
+          <div class="screen-crt" id="console"></div>
+
+          <!-- Right Rail -->
+          <aside class="side-rail right" aria-hidden="true">
+            <div class="sys-tag">SYS_ERR_403</div>
+            <div class="rail-meter"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <svg class="micro-graph bottom" viewBox="0 0 40 16" fill="none">
+              <path d="M0 12 Q10 2 20 10 T40 4" stroke="#ffd700" stroke-width="1.5"/>
+            </svg>
+            <span class="tele-label">TELEMETRY</span>
+          </aside>
+        </div>
+      </div>
+
+      <div class="console-footer">
+        <span class="stream-txt">OUTPUT STREAM // <b>native bootstrap</b></span>
+        <div class="footer-meters">
+          <svg class="eq-bars" viewBox="0 0 60 14" fill="none">
+            <rect x="2" y="9" width="3" height="5" fill="#6b5b2a"/>
+            <rect x="8" y="6" width="3" height="8" fill="#6b5b2a"/>
+            <rect x="14" y="3" width="3" height="11" fill="#ffd700"/>
+            <rect x="20" y="7" width="3" height="7" fill="#6b5b2a"/>
+            <rect x="26" y="5" width="3" height="9" fill="#ffd700"/>
+            <rect x="32" y="2" width="3" height="12" fill="#ffd700"/>
+            <rect x="38" y="6" width="3" height="8" fill="#6b5b2a"/>
+            <rect x="44" y="8" width="3" height="6" fill="#6b5b2a"/>
+            <rect x="50" y="4" width="3" height="10" fill="#ffd700"/>
+          </svg>
+          <div class="seg-pill">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD الأصلي ديال PLK (مخفي باش ما يخربش الديزاين ولكن يبقى موجود للـ JS) -->
+    <div id="hud" style="display:none;">
+      <div id="hud-addr" style="display: none;"></div>
+      <div id="hud-fw">FW --</div>
+    </div>
+
   </div>
 
+  <!-- Scripts الأصلية ديال PLK (ما تبدلهمش) -->
   <script src="./src/wobkot_bootstrap.js"></script>
   <script src="./vendor/wobkot/src/misc.js"></script>
   <script src="./vendor/wobkot/src/ps5/impl.js"></script>
