@@ -4,26 +4,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06080b" />
   <title>ElNino eymenhuda's Fork - Installer v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])</title>
   <style>
+    /* ================= TOKENS (HUD STYLE) ================= */
     :root {
       color-scheme: dark;
-      --background: #000000;
-      --panel: #000000;
-      --line: #444444;
-      --text: #ffffff;
-      --muted: #b0b0b0;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+      --bg: #06080b;
+      --panel: #0d1117;
+      --amber: #ff9d2e;
+      --gold: #ffd257;
+      --orange: #ff6a00;
+      --crimson: #ff3b1f;
+      --text: #eef4fa;
+      --muted: #7d8996;
+      --border: rgba(255, 157, 46, 0.32);
+      --mono: ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
+      --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* Same compact scale as the autoloader page: ~1rem = 9-10px at 1080p,
-       capped on 4K displays so the installer matches the app's smaller look. */
     html {
       height: 100%;
       overflow: hidden;
-      background: #000000;
+      background: var(--bg);
       font-size: clamp(8px, 0.92vmin, 10px);
     }
 
@@ -33,37 +38,47 @@
       height: 100dvh;
       margin: 0;
       overflow: hidden;
-      background: #000000;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 110, 0, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(255, 59, 31, 0.14), transparent 45%),
+        var(--bg);
       color: var(--text);
-      font-family: var(--mono);
+      font-family: var(--sans);
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0 0 auto;
-      height: 0.2rem;
-      background: #ffffff;
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--amber), var(--crimson), var(--amber), var(--gold));
+      background-size: 200% 100%;
+      animation: hudSlide 6s linear infinite;
+      z-index: 50;
+    }
+    @keyframes hudSlide {
+      from { background-position: 0% 0; }
+      to { background-position: 200% 0; }
     }
 
+    /* ================= PAGE LAYOUT ================= */
     .page {
-      width: min(100% - 5.6rem, 132rem);
+      width: min(92vw, 1180px);
       height: 100vh;
       height: 100dvh;
       margin: 0 auto;
-      padding: 0.8rem 0;
+      padding: 1.2vh 0 2vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.8rem;
+      gap: 1.2vh;
     }
 
+    /* ================= HEADER (BRAND + CREDITS) ================= */
     .intro {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.8rem;
+      gap: 1.8vw;
       width: 100%;
       flex: none;
       text-align: left;
@@ -72,49 +87,73 @@
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      flex: none;
+      gap: 14px;
+      padding: 1vh 1.2vw;
+      background: linear-gradient(135deg, #161b22, #0e1217);
+      border: 1px solid var(--border);
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
     }
 
     .project-logo {
-      width: 4.2rem;
-      height: 4.2rem;
+      width: clamp(42px, 4.2vw, 62px);
+      height: clamp(42px, 4.2vw, 62px);
       flex: none;
       object-fit: contain;
-      filter: grayscale(1) brightness(1.35) contrast(1.1);
+      display: block;
+      padding: 3px;
+      background: radial-gradient(circle, #331405 0%, #120702 100%);
+      border: 1.5px solid var(--amber);
+      border-radius: 8px;
+      box-shadow: 0 0 14px rgba(255, 130, 0, 0.45);
     }
 
     .brand-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
 
     h1 {
       margin: 0;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: clamp(2.2rem, 3.4vmin, 3.4rem);
-      line-height: 1.1;
+      color: #fff;
+      font-size: clamp(16px, 2vw, 26px);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .fork-title {
+      font-size: 0.72em;
       font-weight: 800;
-      letter-spacing: -0.05em;
-      white-space: normal;
+      color: var(--amber);
+    }
+    .installer-tag {
+      font-size: 0.6em;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--amber);
+      padding: 2px 6px;
+      margin-left: 6px;
+      vertical-align: middle;
     }
 
-    .fork-title { font-size: inherit; font-weight: inherit; }
-    .installer-tag { color: var(--muted); font-size: inherit; font-weight: 650; }
-
-    .creators { margin: 0; color: var(--muted); font-size: 1.1rem; white-space: nowrap; }
-    .creators strong { color: #ffffff; font-weight: 650; }
+    .creators {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: clamp(10px, 0.85vw, 13px);
+      white-space: nowrap;
+    }
+    .creators strong { color: #ffdfb0; font-weight: 650; }
 
     .installer-meta {
-      margin: 0.2rem 0 0;
-      font-size: 1rem;
+      margin-top: 3px;
+      font-family: var(--mono);
+      font-size: clamp(9px, 0.8vw, 12px);
       font-weight: 650;
-      letter-spacing: 0.2px;
-      color: var(--muted);
+      color: var(--gold);
     }
 
     .credits-area {
       display: flex;
       align-items: center;
-      gap: 1.8rem;
+      gap: 1.8vw;
       margin-left: auto;
       flex: none;
     }
@@ -122,40 +161,40 @@
     .credits {
       display: grid;
       grid-template-columns: max-content;
-      gap: 0.1rem;
+      gap: 2px;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: clamp(10px, 0.85vw, 12px);
       font-weight: 500;
       line-height: 1.35;
     }
-
     .credits p { margin: 0; }
-    .credits strong { color: #ffffff; font-weight: 650; }
+    .credits strong { color: #fff3c4; font-weight: 650; }
 
     .community-thanks {
       display: flex;
       flex-direction: column;
-      max-width: 21rem;
-      padding-left: 1.4rem;
-      border-left: 1px solid var(--line);
+      max-width: 240px;
+      padding-left: 18px;
+      border-left: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: clamp(10px, 0.85vw, 12px);
       line-height: 1.35;
       text-align: left;
     }
+    .community-thanks strong { color: var(--amber); font-weight: 650; }
 
-    .community-thanks strong { color: #ffffff; font-weight: 650; }
-
+    /* ================= CONSOLE HUD ================= */
     .console {
       display: flex;
       flex-direction: column;
       flex: 1 1 auto;
       width: 100%;
       min-height: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
       overflow: hidden;
-      background: #000000;
-      border: 1px solid #666666;
-      border-radius: 0;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
     }
 
     .console-header, .console-footer {
@@ -167,65 +206,75 @@
 
     .console-header {
       height: 3.2rem;
-      padding: 0 1.2rem;
-      border-bottom: 1px solid #555555;
-      background: #000000;
+      padding: 0 1.2vw;
+      background: linear-gradient(90deg, rgba(255, 145, 0, 0.15), rgba(13, 17, 23, 0.95) 70%);
+      border-bottom: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
     }
 
-    .console-heading { display: flex; align-items: center; gap: 0.6rem; }
+    .console-heading { display: flex; align-items: center; gap: 10px; }
 
     .console-icon {
       display: grid;
       place-items: center;
       width: 1.8rem;
       height: 1.8rem;
-      background: #ffffff;
-      color: #000000;
-      font-family: inherit;
-      font-weight: 700;
+      background: linear-gradient(180deg, var(--gold), var(--orange));
+      color: #1a0800;
+      font-family: var(--mono);
+      font-weight: 900;
       font-size: 0.85rem;
       line-height: 1;
     }
 
     h2 {
       margin: 0;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 1.15rem;
-      font-weight: 750;
-      letter-spacing: -0.02em;
+      color: #fff;
+      font-size: clamp(12px, 1.15vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .console-status {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      color: var(--muted);
-      font-size: 1rem;
-      font-weight: 650;
+      color: var(--amber);
+      font-family: var(--mono);
+      font-size: clamp(10px, 0.85vw, 13px);
+      font-weight: 800;
       text-align: right;
     }
+    .status-dot {
+      width: 0.6rem;
+      height: 0.6rem;
+      flex: none;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+    }
 
-    .status-dot { width: 0.6rem; height: 0.6rem; flex: none; background: #ffffff; }
+    #status.success { color: var(--gold); }
+    #status.error { color: #ff6b5a; }
 
-    #status.success { color: #ffffff; }
-    #status.error { color: #ff6b6b; }
-
+    /* ================= BEZEL + TERMINAL ================= */
     .installer-panel {
       flex: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 0.9rem;
-      padding: 1rem 1.2rem 1.2rem;
-      border-bottom: 1px solid #333333;
+      padding: 1.2vh 1.2vw;
+      border-bottom: 1px solid var(--border);
     }
 
     #detail {
       margin: 0;
       max-width: 110rem;
-      color: #ffffff;
-      font-size: 1.45rem;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: clamp(12px, 1.25vw, 17px);
       font-weight: 600;
       line-height: 1.45;
       text-align: center;
@@ -235,20 +284,22 @@
     #detail.success {
       max-width: none;
       padding: 0.7rem 1.4rem;
-      border: 1px solid #ffffff;
-      font-size: 1.6rem;
+      border: 1.5px solid var(--amber);
+      color: var(--gold);
+      background: rgba(255, 180, 0, 0.10);
+      font-size: clamp(12px, 1.35vw, 18px);
       font-weight: 700;
-      line-height: 1.4;
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
     }
 
+    /* PROGRESS BAR */
     #progress {
       position: relative;
       width: min(100%, 72rem);
       height: 2rem;
       margin: 0 auto;
-      background: #000000;
-      border: 1px solid #666666;
-      border-radius: 0;
+      background: #070a0f;
+      border: 1px solid rgba(255, 157, 46, 0.45);
       overflow: hidden;
     }
 
@@ -258,7 +309,7 @@
       left: 0;
       height: 100%;
       width: 100%;
-      background: #ffffff;
+      background: linear-gradient(90deg, var(--orange), var(--amber), var(--gold));
       -webkit-transform: scaleX(0);
       transform: scaleX(0);
       -webkit-transform-origin: left center;
@@ -274,75 +325,70 @@
       -webkit-transform: translate(-50%, -50%);
       transform: translate(-50%, -50%);
       padding: 0.1rem 0.6rem;
-      background: #000000;
-      border: 1px solid #666666;
-      color: #ffffff;
-      font-family: inherit;
+      background: #0a0c10;
+      border: 1px solid var(--amber);
+      color: var(--gold);
+      font-family: var(--mono);
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.04em;
       white-space: nowrap;
       z-index: 1;
       pointer-events: none;
     }
 
-    #progress.success { border-color: #ffffff; }
-    #progress.success #progressBar { background: #ffffff; }
-    #progress.error { border-color: #ff6b6b; }
-    #progress.error #progressBar { background: #ff6b6b; }
+    #progress.success { border-color: var(--amber); }
+    #progress.success #progressBar { background: var(--gold); }
+    #progress.error { border-color: var(--crimson); }
+    #progress.error #progressBar { background: var(--crimson); }
     #progress.indeterminate #progressBar {
       -webkit-animation: cachePulse 1.2s ease-in-out infinite alternate;
       animation: cachePulse 1.2s ease-in-out infinite alternate;
     }
 
-    @-webkit-keyframes cachePulse {
-      from { opacity: 0.35; }
-      to { opacity: 1; }
-    }
-    @keyframes cachePulse {
-      from { opacity: 0.35; }
-      to { opacity: 1; }
-    }
+    @-webkit-keyframes cachePulse { from { opacity: 0.35; } to { opacity: 1; } }
+    @keyframes cachePulse { from { opacity: 0.35; } to { opacity: 1; } }
 
+    /* LOG CONTAINER */
     #logContainer {
       flex: 1;
       min-height: 0;
       width: 100%;
       overflow-y: auto;
-      padding: 0.6rem 1.2rem 0.15rem;
-      background: #000000;
-      color: #ffffff;
+      padding: 0.6rem 1.2vw 0.15rem;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 140, 0, 0.03) 0 1px, transparent 1px 20px),
+        #090d13;
+      color: #e4ecf5;
       font-family: var(--mono);
       font-size: 1.2rem;
       line-height: 1.45;
       text-align: left;
       white-space: pre-wrap;
       word-wrap: break-word;
-      scrollbar-color: #b0b0b0 #000000;
+      scrollbar-color: var(--amber) #060709;
     }
-
     #logContainer::-webkit-scrollbar { width: 0.6rem; }
-    #logContainer::-webkit-scrollbar-track { background: #000000; border-left: 1px solid #333333; }
-    #logContainer::-webkit-scrollbar-thumb { background: #b0b0b0; }
-    #logContainer.error { color: #ff6b6b; }
+    #logContainer::-webkit-scrollbar-track { background: #060709; border-left: 1px solid var(--border); }
+    #logContainer::-webkit-scrollbar-thumb { background: var(--amber); }
+    #logContainer.error { color: #ff6b4a; }
 
     .console-footer {
       height: 2.2rem;
-      padding: 0 1.2rem;
-      border-top: 1px solid #555555;
-      background: #000000;
+      padding: 0 1.2vw;
+      border-top: 1px solid var(--border);
+      background: #0b0f15;
       color: var(--muted);
+      font-family: var(--mono);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.08em;
     }
 
+    /* ================= REPAIR OVERLAY ================= */
     #cacheCorruptOverlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0, 0, 0, 0.88);
       display: flex;
       align-items: center;
@@ -351,20 +397,20 @@
     }
 
     #cacheCorruptOverlay .card {
-      background: #000000;
-      border: 1px solid #ffffff;
-      border-radius: 0;
+      background: var(--panel);
+      border: 1.5px solid var(--amber);
       max-width: 56rem;
       margin: 1.6rem;
       padding: 2rem;
       text-align: center;
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+      box-shadow: 0 0 26px rgba(255, 140, 0, 0.35);
     }
 
     #cacheCorruptOverlay h2 {
       font-size: 1.9rem;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      color: #ffffff;
+      color: var(--gold);
       margin-bottom: 1rem;
     }
 
@@ -373,6 +419,7 @@
       line-height: 1.5;
       color: var(--muted);
       margin-bottom: 1.5rem;
+      font-family: var(--mono);
     }
 
     #cacheCorruptOverlay .actions {
@@ -380,61 +427,56 @@
       justify-content: center;
       gap: 1rem;
     }
-
     #cacheCorruptOverlay .actions[hidden] { display: none !important; }
 
     #cacheCorruptOverlay .btn {
-      font-family: inherit;
+      font-family: var(--sans);
       font-size: 1.1rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 0.7rem 1.4rem;
-      border-radius: 0;
-      border: 1px solid #ffffff;
+      border: 1.5px solid var(--amber);
       cursor: pointer;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
     }
-
     #cacheCorruptOverlay .btn.primary {
-      background: #ffffff;
-      color: #000000;
+      background: linear-gradient(180deg, var(--gold), var(--orange));
+      color: #1a0800;
     }
-
     #cacheCorruptOverlay .btn.secondary {
-      background: #000000;
-      color: #ffffff;
+      background: #0a0c10;
+      color: var(--gold);
     }
 
     [hidden] { display: none !important; }
 
+    /* ================= RESPONSIVE ================= */
     @media (max-width: 980px) {
-      .intro { flex-direction: column; gap: 1.2rem; }
+      .intro { flex-direction: column; gap: 1.2vh; }
       .credits-area { margin-left: 0; }
     }
-
     @media (max-width: 940px) {
-      .credits-area { flex-direction: column; gap: 0.8rem; }
+      .credits-area { flex-direction: column; gap: 0.8vh; }
       .community-thanks {
         max-width: none;
-        padding: 0.7rem 0 0;
+        padding: 0.7vh 0 0;
         border-left: 0;
-        border-top: 1px solid var(--line);
+        border-top: 1px solid var(--border);
         text-align: center;
       }
     }
-
     @media (max-width: 700px) {
-      .credits { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+      .credits { grid-template-columns: minmax(0, 1fr); gap: 1px; }
     }
-
     @media (max-width: 520px) {
-      .page { width: min(100% - 2.8rem, 68rem); padding-top: 5.4rem; padding-bottom: 1.2rem; }
-      .brand-row { gap: 0.7rem; }
-      .project-logo { width: 4.4rem; height: 4.4rem; }
-      .creators { font-size: 1.1rem; }
-      .credits { font-size: 1.1rem; }
-      .community-thanks { font-size: 1.1rem; }
-      .console-header { padding: 0 1.6rem; }
-      #logContainer { padding: 1.7rem 1.6rem; }
-      .console-footer { padding: 0 1.6rem; }
+      .page { width: min(100% - 14px, 680px); padding-top: 4.4vh; padding-bottom: 1.2vh; }
+      .brand-row { gap: 8px; padding: 8px 10px; }
+      .project-logo { width: 44px; height: 44px; }
+      .creators { font-size: 11px; }
+      .credits { font-size: 11px; }
+      .community-thanks { font-size: 11px; }
+      .console-header { padding: 0 12px; }
+      #logContainer { padding: 12px; }
+      .console-footer { padding: 0 12px; }
     }
   </style>
 </head>
@@ -572,9 +614,6 @@
   var hasElnino = fw >= 14.00 && fw <= 14.42;
   var unsupported = !!match && !hasElnino;
 
-  // offerRepair defaults to true; pass false to report a failure without
-  // pointing at clearing WebKit data, which is the wrong remedy for anything
-  // that is not a genuine half-downloaded cache.
   function fail(message, offerRepair) {
     failed = true;
     stopLogs();
@@ -596,7 +635,6 @@
     setProgress(100);
     status.textContent = 'Installing homescreen shortcut...';
     detail.textContent = 'The offline cache is ready. Keep this page open.';
-    // Check the active cache before creating its homescreen shortcut.
     fetch('/app/' + version + '/__complete__')
       .then(function (response) { return response.text(); })
       .then(function (marker) {
@@ -674,23 +712,15 @@
   cache.addEventListener('cached', function () { downloading = false; install(); });
   cache.addEventListener('noupdate', function () { downloading = false; install(); });
   cache.addEventListener('updateready', function () {
-    // Once the cache is ready or the install has started, a late event is just
-    // in-flight noise and must not overwrite the success message.
     if (installing || failed || cacheReady) return;
     downloading = false;
-    // swapCache() throws InvalidStateError unless the cache is genuinely
-    // UPDATEREADY, which is not the case when an update finished having replaced
-    // nothing. Never fatal: install() re-reads the __complete__ marker, so an
-    // unswapped cache is still validated before the shortcut is created.
     if (cache.status === cache.UPDATEREADY) {
-      try { cache.swapCache(); } catch (error) { /* already the active cache */ }
+      try { cache.swapCache(); } catch (error) { }
     }
     install();
   });
   cache.addEventListener('error', function () {
     if (failed || cacheReady || installing) return;
-    // An error mid-download means a half-written cache, which clearing WebKit
-    // data can fix. An error during the manifest check does not.
     if (downloading) fail('Cache download failed. Run the installer again or clear WebKit data.');
     else fail('The offline cache could not be checked. Run the installer again.', false);
   });
