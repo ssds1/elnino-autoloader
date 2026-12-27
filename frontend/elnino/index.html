@@ -3,65 +3,197 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#060709" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <title>ElNino eymenhuda's Fork - PS5 14.00 - 14.42</title>
+    <title>ELNINO // System Telemetry</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="page">
-      <header class="intro">
-        <div class="brand-row">
-          <img class="project-logo" src="project-logo.png" alt="ElNino" />
-          <div class="brand-copy">
-            <h1>ElNino <span class="fork-title">eymenhuda's Fork</span></h1>
-            <p class="creators">by <strong>BreadJS</strong>, <strong>Ascend</strong> &amp; <strong>GK1899</strong></p>
-            <p class="fw-detect" id="fw-detect" aria-live="polite" hidden>Detecting firmware…</p>
-          </div>
+    <div class="telemetry-hud">
+
+      <!-- 1. TOP TELEMETRY BAR -->
+      <header class="hud-bar">
+        <div class="bar-left">
+          <span class="dot-gold" id="status-dot"></span>
+          <span class="bar-title">STANDBY // SYSTEM TELEMETRY</span>
         </div>
-        <div class="credits-area">
-          <div class="credits" aria-label="Credits">
-            <p><strong>eymenhuda's Fork</strong> — Speed &amp; UI tweaks</p>
-            <p><strong>SSN (Jaden Miller)</strong> — Gave us userland R/W</p>
-            <p><strong>TFujiwara</strong> — Gave NaN subscription for GLM 5.3</p>
-            <p><strong>discodrew</strong> — For using Claude subscription</p>
+        <div class="bar-right">
+          <svg class="ico-wave" viewBox="0 0 36 18" fill="none">
+            <path d="M2 9h6l3-6 4 12 4-9 3 3h12" stroke="#ffd700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="ico-signal" viewBox="0 0 22 18" fill="none">
+            <rect x="2" y="11" width="3" height="6" rx="1" fill="#ffd700"/>
+            <rect x="8" y="7" width="3" height="10" rx="1" fill="#ffd700"/>
+            <rect x="14" y="3" width="3" height="14" rx="1" fill="#ffd700"/>
+          </svg>
+          <div class="uptime-group">
+            <div class="seg-bar">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span class="uptime-txt">UPTIME: 0d: 2Ms</span>
           </div>
-          <aside class="community-thanks" aria-label="Community thanks">
-            <strong>UnknownLabs community</strong>
-            <span>Thanks for the ride and the fun calls.</span>
-          </aside>
         </div>
       </header>
 
-      <section class="console" aria-label="Jailbreak logs">
-        <div class="console-header">
-          <div class="console-heading">
-            <span class="console-icon" aria-hidden="true">&gt;_</span>
-            <h2>Logs</h2>
+      <!-- 2. BRAND ROW (مع project-logo.png) -->
+      <section class="brand-row">
+        <div class="brand-card">
+          <div class="brand-icon-box">
+            <img src="project-logo.png" alt="ElNino" class="project-logo-img" />
           </div>
-          <span class="console-status"><span class="status-dot" id="status-dot"></span><span id="status-text">Ready</span></span>
+          <div class="brand-info">
+            <h1>ELNINO · 金</h1>
+            <p>Crafted by BreadJS · Ascend</p>
+            <p class="fw-detect" id="fw-detect" aria-live="polite" hidden>Detecting firmware…</p>
+          </div>
         </div>
-        <div class="log-output" id="log-output" role="log" aria-live="polite" aria-relevant="additions">
-          <pre id="console"></pre>
+
+        <div class="demo-cta" id="demo-button">
+          <span class="cta-brackets">❮ ❯</span>
+          <span>AUTO-LAUNCH</span>
         </div>
-        <div class="console-footer"><span>CONSOLE OUTPUT</span><span id="log-count">native bootstrap</span></div>
       </section>
 
-      <p id="success-banner" class="success-banner" role="status" hidden></p>
+      <!-- 3. OPERATOR CREDITS -->
+      <section class="hud-panel credits-panel">
+        <div class="panel-header">
+          <span class="panel-title">OPERATOR CREDITS // NETWORK</span>
+          <svg class="circuit-deco" viewBox="0 0 160 28" fill="none">
+            <path d="M10 24h35l8-8h30l6 6h45l10-10h15" stroke="rgba(255,215,0,0.35)" stroke-width="1.2"/>
+            <circle cx="45" cy="24" r="2" fill="#ffd700"/>
+            <circle cx="83" cy="16" r="2" fill="#ffd700"/>
+            <circle cx="134" cy="22" r="2" fill="#ffd700"/>
+            <circle cx="149" cy="12" r="2.5" fill="#ffd700"/>
+          </svg>
+        </div>
 
-      <p id="restart-banner" class="restart-banner" role="alert" hidden>
-        Something failed &mdash; please <strong>restart your PS5</strong> and reload this page to try again.
-      </p>
-    </main>
+        <div class="credits-grid">
+          <div class="credit-box">
+            <div class="hazard-corner top"></div>
+            <div class="hex-pattern"></div>
+            <div class="credit-body">
+              <strong>eymenhuda's Fork</strong>
+              <span>Speed &amp; UI tweaks</span>
+            </div>
+            <div class="hazard-corner bottom"></div>
+          </div>
+          <div class="credit-box">
+            <div class="hazard-corner top"></div>
+            <div class="hex-pattern"></div>
+            <div class="credit-body">
+              <strong>SSN (Jaden Miller)</strong>
+              <span>Userland R/W</span>
+            </div>
+            <div class="hazard-corner bottom"></div>
+          </div>
+          <div class="credit-box">
+            <div class="hazard-corner top"></div>
+            <div class="hex-pattern"></div>
+            <div class="credit-body">
+              <strong>TFujiwara</strong>
+              <span>GLM 5.3 Sponsor</span>
+            </div>
+            <div class="hazard-corner bottom"></div>
+          </div>
+          <div class="credit-box">
+            <div class="hazard-corner top"></div>
+            <div class="hex-pattern"></div>
+            <div class="credit-body">
+              <strong>discodrew</strong>
+              <span>Claude Sponsor</span>
+            </div>
+            <div class="hazard-corner bottom"></div>
+          </div>
+        </div>
+      </section>
 
-    <!-- Native bootstrap: load the modular src/ chain entry. src/main.js loads
-         src/core.js (the logger that writes to #console above) and the rest of the
-         chain, then runs fontranges_main(). All on-screen output goes through #console. -->
+      <!-- 4. MISSION LOG // CONSOLE TERMINAL -->
+      <section class="hud-panel console-panel">
+        <div class="panel-header">
+          <span class="panel-title">MISSION LOG // CONSOLE TERMINAL</span>
+          <span class="status-pill">
+            <i id="status-text-dot" class="dot-gold"></i>
+            <span id="status-text">STANDBY</span>
+          </span>
+        </div>
+
+        <div class="console-bezel">
+          <div class="bezel-corner tl"></div>
+          <div class="bezel-corner tr"></div>
+          <div class="bezel-corner bl"></div>
+          <div class="bezel-corner br"></div>
+
+          <div class="terminal-grid">
+            <!-- Left Rail -->
+            <aside class="side-rail left" aria-hidden="true">
+              <div class="rail-seg-bars"><i></i><i></i><i></i><i></i></div>
+              <span class="micro-hex">0x7FF0A...</span>
+              <svg class="micro-graph" viewBox="0 0 40 22" fill="none">
+                <path d="M0 18 Q10 4 20 14 T40 8" stroke="#ffd700" stroke-width="1.5"/>
+                <path d="M0 18 Q10 4 20 14 T40 8 L40 22 L0 22 Z" fill="rgba(255,215,0,0.18)"/>
+              </svg>
+              <div class="rail-frame">
+                <span>ADDRESS</span>
+                <div class="micro-hexgrid"></div>
+              </div>
+              <div class="rail-ticks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="rail-dots">0101<br>1010</div>
+            </aside>
+
+            <!-- Center Log Screen -->
+            <div class="screen-crt" id="log-output" role="log" aria-live="polite" aria-relevant="additions">
+              <pre id="console"></pre>
+            </div>
+
+            <!-- Right Rail -->
+            <aside class="side-rail right" aria-hidden="true">
+              <div class="sys-tag">SYS_ERR_403</div>
+              <div class="rail-meter"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <svg class="micro-graph bottom" viewBox="0 0 40 16" fill="none">
+                <path d="M0 12 Q10 2 20 10 T40 4" stroke="#ffd700" stroke-width="1.5"/>
+              </svg>
+              <span class="tele-label">TELEMETRY</span>
+            </aside>
+          </div>
+        </div>
+
+        <div class="console-footer">
+          <span class="stream-txt">OUTPUT STREAM // <b id="log-count">native bootstrap</b></span>
+          <div class="footer-meters">
+            <svg class="eq-bars" viewBox="0 0 60 14" fill="none">
+              <rect x="2" y="9" width="3" height="5" fill="#6b5b2a"/>
+              <rect x="8" y="6" width="3" height="8" fill="#6b5b2a"/>
+              <rect x="14" y="3" width="3" height="11" fill="#ffd700"/>
+              <rect x="20" y="7" width="3" height="7" fill="#6b5b2a"/>
+              <rect x="26" y="5" width="3" height="9" fill="#ffd700"/>
+              <rect x="32" y="2" width="3" height="12" fill="#ffd700"/>
+              <rect x="38" y="6" width="3" height="8" fill="#6b5b2a"/>
+              <rect x="44" y="8" width="3" height="6" fill="#6b5b2a"/>
+              <rect x="50" y="4" width="3" height="10" fill="#ffd700"/>
+            </svg>
+            <div class="seg-pill">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BANNERS -->
+      <p id="success-banner" class="alert-banner success" role="status" hidden></p>
+
+      <div id="restart-banner" class="alert-banner danger" role="alert" hidden>
+        <div class="hazard-strip"></div>
+        <div class="alert-inner">
+          <span>&#9888; Something failed &mdash; please <strong>restart your PS5</strong> and reload this page to try again.</span>
+        </div>
+        <div class="hazard-strip"></div>
+      </div>
+
+    </div>
+
+    <!-- Offline autoloader: load src/main.js from the AppCache-cached page. No query string, no remote fallback. -->
     <script>
       (function () {
-        // Offline autoloader: load src/main.js from the AppCache-cached page.
-        // No query string (AppCache keys include the query) and no remote
-        // fallback, so the chain works with no network and no PC.
         const script = document.createElement('script');
         script.src = 'src/main.js';
         script.async = false;
